@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Fabric Integrated System</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --main-bg: #0f172a;        /* navy dark */
+            --sidebar-bg: #020617;     /* darker */
+            --primary: #38bdf8;        /* sky blue */
+            --secondary: #22c55e;      /* green */
+            --text-light: #e5e7eb;
+            --border: #1e293b;
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: var(--main-bg);
+            color: var(--text-light);
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        /* ===== Sidebar ===== */
+        .sidebar {
+            width: 270px;
+            height: 100vh;
+            background: var(--sidebar-bg);
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 25px 20px;
+            border-right: 1px solid var(--border);
+        }
+
+        .sidebar h3 {
+            text-align: center;
+            margin-bottom: 35px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .menu-btn {
+            width: 100%;
+            margin-bottom: 12px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            padding: 12px 15px;
+            border-radius: 10px;
+            text-align: left;
+            transition: 0.25s;
+        }
+
+        .menu-btn:hover {
+            background: var(--primary);
+            color: #020617;
+        }
+
+        .menu-btn.active {
+            background: var(--primary);
+            color: #020617;
+            font-weight: 600;
+        }
+
+        /* ===== Content ===== */
+        .content {
+            margin-left: 270px;
+            height: 100vh;
+            background: var(--main-bg);
+        }
+
+        iframe {
+            width: 100%;
+            height: 100vh;
+            border: none;
+            background: white;
+        }
+
+        /* ===== Header ===== */
+        .topbar {
+            height: 60px;
+            background: #020617;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 25px;
+            color: var(--text-light);
+        }
+
+        .topbar span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== Sidebar ===== -->
+<div class="sidebar">
+    <h3>🧵 FABRIC LAB</h3>
+
+    <button class="menu-btn active" onclick="loadPage(1,this)">
+        🧪 Fabric Test
+    </button>
+
+    <button class="menu-btn" onclick="loadPage(2,this)">
+        🎨 Dyeing Calculation
+    </button>
+
+    <button class="menu-btn" onclick="loadPage(3,this)">
+        🧶 Virtual Fabric
+    </button>
+</div>
+
+<!-- ===== Content ===== -->
+<div class="content">
+    <div class="topbar">
+        System Theme : <span>&nbsp;Fabric Simulation Platform</span>
+    </div>
+
+    <iframe id="mainFrame" src="https://phankhat.github.io/fabrictestcode/abcdtest.html"></iframe>
+</div>
+
+<script>
+    function loadPage(n, btn) {
+        const frame = document.getElementById("mainFrame");
+
+        document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        if (n === 1)
+            frame.src = "https://phankhat.github.io/fabrictestcode/abcdtest.html";
+
+        if (n === 2)
+            frame.src = "https://alwaysbewithu.github.io/Dyeing-Calculate2/testcode%202.html";
+
+        if (n === 3)
+            frame.src = "https://alwaysbewithu.github.io/virtualfabric/virtual%20fabric.html";
+    }
+</script>
+
+</body>
+</html>
